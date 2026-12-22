@@ -1,9 +1,16 @@
+const { createRequire } = require("node:module");
+
 process.env.BABEL_ENV = "development";
 process.env.NODE_ENV = "development";
 require("react-scripts/config/env");
 
 const configPath = require.resolve("react-scripts/config/webpackDevServer.config");
 const createConfig = require(configPath);
+const WebpackDevServer = createRequire(configPath)("webpack-dev-server");
+
+WebpackDevServer.prototype.close ??= function () {
+  return this.stop();
+};
 
 require.cache[configPath].exports = (...args) => {
   // Translate CRA 5's dev-server options to the webpack-dev-server 5 API.
@@ -13,6 +20,7 @@ require.cache[configPath].exports = (...args) => {
   return {
     ...config,
     server: https ? { type: "https", options: https === true ? {} : https } : "http",
+    setupExitSignals: false,
     setupMiddlewares(middlewares, devServer) {
       const collect = (target) =>
         Object.assign(Object.create(devServer), {
