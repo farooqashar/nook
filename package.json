@@ -60,6 +60,8 @@
     "@tootallnate/once": "^2.0.1",
     "brace-expansion@^1": "^1.1.22",
     "bfj": "7.0.2",
-    "webpack-dev-server": "^5.2.7"
+    "webpack-dev-server": "^5.2.7",
+    "domutils": "^4.1.2",
+    "css-select": "^7.0.0"
   }
 }
