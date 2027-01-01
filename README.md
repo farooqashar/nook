@@ -10,10 +10,12 @@ We want to respect your time, so please try not to spend more than 5 hours on th
 ### INSTRUCTIONS FOR RUNNING THE APP
 
 #### Frontend
-After cloning and installing the packages, run `npm i` in the root folder and then run `npm start` to start the React frontend server at (likely) http://localhost:3000/.
+Use Node.js 22.12+ on the 22.x line or Node.js 24 LTS. Run `npm ci` in the root folder, then run `npm start` to start the Vite frontend server at http://localhost:3000/.
+
+Run `npm run build` to write the production bundle to `build/`. Stop the development server before running `npm run preview` to serve that bundle on the same port.
 
 #### Backend
-After cloning and installing the packages, cd into `src` folder and run `node server.js` to start the node.js backend server at (likely) http://localhost:4000/.
+In a separate terminal, run `node src/server.js` from the root folder to start the backend at http://localhost:4000/.
 
 
 ### Problem
